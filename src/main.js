@@ -1,7 +1,24 @@
 import './styles.css';
-import { PRIORITIES, SLA_HOURS } from './utils/constants.js';
+import { createTicketIdGenerator, getSlaInfo } from './utils/helpers.js';
 
-const statusMessage = document.querySelector('#status-message');
+const app = document.querySelector('#app');
+const nextId = createTicketIdGenerator();
+const hoursAgo = (h) => new Date(Date.now() - h * 3600000).toISOString();
 
-// Step 1 smoke test: proves modules, Vite and the DOM are wired up.
-statusMessage.textContent = `Setup OK. Priorities: ${PRIORITIES.join(', ')}. Critical SLA: ${SLA_HOURS.Critical}h`;
+const samples = [
+  { priority: 'High', createdAt: hoursAgo(5) },
+  { priority: 'Critical', createdAt: hoursAgo(2.5) },
+  { priority: 'Low', createdAt: hoursAgo(1) },
+];
+
+app.innerHTML = `
+  <h2>Step 2 demo</h2>
+  <ul>
+    ${samples
+      .map((ticket) => {
+        const { status, label } = getSlaInfo(ticket);
+        return `<li>${nextId()} | ${ticket.priority} | ${status} | ${label}</li>`;
+      })
+      .join('')}
+  </ul>
+`;

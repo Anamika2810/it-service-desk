@@ -19,3 +19,6 @@ export const MS_PER_HOUR = 60 * 60 * 1000;
 export const API_URL = 'https://jsonplaceholder.typicode.com/todos';
 
 export const STORAGE_KEY = 'itServiceDesk.tickets';
+
+// A ticket is "due" when this fraction (or less) of its SLA time is left.
+export const DUE_THRESHOLD_RATIO = 0.25;
