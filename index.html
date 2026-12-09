@@ -12,8 +12,46 @@
     </header>
 
     <main id="app">
-      <p id="status-message">Loading...</p>
-    </main>
+  <section class="card">
+    <h2>Report an issue</h2>
+    <form id="ticket-form" novalidate>
+      <label>
+        Title
+        <input type="text" id="title" name="title" />
+        <span class="error" data-error-for="title"></span>
+      </label>
+
+      <label>
+        Category
+        <select id="category" name="category">
+          <option value="">Select category</option>
+        </select>
+        <span class="error" data-error-for="category"></span>
+      </label>
+
+      <label>
+        Priority
+        <select id="priority" name="priority">
+          <option value="">Select priority</option>
+        </select>
+        <span class="error" data-error-for="priority"></span>
+      </label>
+
+      <label>
+        Description
+        <textarea id="description" name="description" rows="4"></textarea>
+        <span class="error" data-error-for="description"></span>
+      </label>
+
+      <button type="submit">Create ticket</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Tickets</h2>
+    <ul id="ticket-list"></ul>
+  </section>
+</main>
 
     <script type="module" src="/src/main.js"></script>
   </body>
