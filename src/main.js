@@ -1,12 +1,18 @@
 import './styles.css';
 import { CATEGORIES, PRIORITIES } from './utils/constants.js';
-import { createTicketIdGenerator, getSlaInfo } from './utils/helpers.js';
+import {
+  createTicketIdGenerator,
+  getLastTicketNumber, // NEW
+  getSlaInfo,
+} from './utils/helpers.js';
 import { validateTicket } from './modules/validation.js';
+import { loadTickets, saveTickets } from './services/storage.js'; // NEW
 
 const form = document.querySelector('#ticket-form');
 const ticketList = document.querySelector('#ticket-list');
-const nextId = createTicketIdGenerator();
-const tickets = [];
+
+const tickets = loadTickets(); // CHANGED: load saved tickets instead of []
+const nextId = createTicketIdGenerator(getLastTicketNumber(tickets)); // CHANGED
 
 // Fill the dropdowns from constants
 const fillSelect = (selectId, options) => {
@@ -52,6 +58,9 @@ form.addEventListener('submit', (event) => {
   };
 
   tickets.push(ticket);
+  saveTickets(tickets); // NEW
   renderTickets();
   form.reset();
 });
+
+renderTickets(); // NEW: draw saved tickets when the page loads
