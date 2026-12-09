@@ -86,3 +86,17 @@ button {
 .invalid {
   border-color: #dc2626;
 }
+
+.message {
+  margin: 0.75rem 0;
+  color: var(--muted);
+}
+
+.message.error {
+  color: #dc2626;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

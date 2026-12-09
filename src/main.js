@@ -2,17 +2,20 @@ import './styles.css';
 import { CATEGORIES, PRIORITIES } from './utils/constants.js';
 import {
   createTicketIdGenerator,
-  getLastTicketNumber, // NEW
+  getLastTicketNumber,
   getSlaInfo,
 } from './utils/helpers.js';
 import { validateTicket } from './modules/validation.js';
-import { loadTickets, saveTickets } from './services/storage.js'; // NEW
+import { loadTickets, saveTickets } from './services/storage.js';
+import { fetchTodos, todosToTickets } from './services/api.js'; // NEW
 
 const form = document.querySelector('#ticket-form');
 const ticketList = document.querySelector('#ticket-list');
+const loadButton = document.querySelector('#load-sample'); // NEW
+const message = document.querySelector('#message'); // NEW
 
-const tickets = loadTickets(); // CHANGED: load saved tickets instead of []
-const nextId = createTicketIdGenerator(getLastTicketNumber(tickets)); // CHANGED
+const tickets = loadTickets();
+const nextId = createTicketIdGenerator(getLastTicketNumber(tickets));
 
 // Fill the dropdowns from constants
 const fillSelect = (selectId, options) => {
@@ -41,6 +44,31 @@ const renderTickets = () => {
     .join('');
 };
 
+// NEW: load sample tickets from the API
+const loadSampleTickets = async () => {
+  loadButton.disabled = true;
+  message.className = 'message';
+  message.textContent = 'Loading sample tickets...';
+
+  try {
+    const todos = await fetchTodos(10);
+    const alreadyLoaded = new Set(tickets.map(({ sourceId }) => sourceId));
+    const newTodos = todos.filter(({ id }) => !alreadyLoaded.has(id));
+
+    tickets.push(...todosToTickets(newTodos, nextId));
+    saveTickets(tickets);
+    renderTickets();
+    message.textContent = `Loaded ${newTodos.length} new sample tickets.`;
+  } catch (error) {
+    message.className = 'message error';
+    message.textContent = `Could not load tickets: ${error.message}`;
+  } finally {
+    loadButton.disabled = false;
+  }
+};
+
+loadButton.addEventListener('click', loadSampleTickets); // NEW
+
 // Handle form submit
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -58,9 +86,9 @@ form.addEventListener('submit', (event) => {
   };
 
   tickets.push(ticket);
-  saveTickets(tickets); // NEW
+  saveTickets(tickets);
   renderTickets();
   form.reset();
 });
 
-renderTickets(); // NEW: draw saved tickets when the page loads
+renderTickets();

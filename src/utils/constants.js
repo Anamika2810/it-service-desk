@@ -6,6 +6,8 @@ export const CATEGORIES = ['Network', 'Software', 'Hardware', 'Account Access'];
 
 export const STATUSES = ['Open', 'In Progress', 'Resolved', 'Reopened'];
 
+export const ENGINEERS = ['Aarav Sharma', 'Priya Nair', 'Rohan Mehta', 'Sneha Iyer'];
+
 // Simulated SLA business rules: maximum resolution time in HOURS per priority.
 export const SLA_HOURS = {
   Critical: 2,
